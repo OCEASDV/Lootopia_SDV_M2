@@ -1,0 +1,32 @@
+# Dépendances et outils JavaScript
+node_modules/
+.npm/
+.expo/
+.metro-cache/
+*.tsbuildinfo
+
+# Configuration locale
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.keystore
+!debug.keystore
+*.p12
+*.mobileprovision
+
+# Compilation et tests
+dist/
+build/
+coverage/
+.scannerwork/
+.gradle/
+Pods/
+DerivedData/
+local.properties
+
+# Journaux et fichiers système
+*.log
+.DS_Store
+Thumbs.db
