@@ -2,6 +2,7 @@ name: Conventional Commits
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
     branches: [develop, main]
 
 permissions:
@@ -16,11 +17,12 @@ jobs:
           fetch-depth: 0
       - name: Check non-merge commit subjects
         env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
-          conventional='^[a-zA-Z][a-zA-Z0-9-]*(\([^()[:space:]][^()]*\))?!?: [^[:space:]]'
+          conventional='^(feat|fix|doc|style|refactor|test|chore)(\([^()[:space:]][^()]*\))?!?: [^[:space:]]'
           commits=$(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")
           invalid=0
           for commit in $commits; do
@@ -31,4 +33,17 @@ jobs:
               invalid=1
             fi
           done
+          if [[ "$GITHUB_HEAD_REF" =~ (LOOTOPIA-[0-9]+) ]]; then
+            key=${BASH_REMATCH[1]}
+            messages=$(git log --no-merges --format=%B "$BASE_SHA..$HEAD_SHA")
+            if ! grep -qwF "$key" <<< "$PR_TITLE"$'\n'"$messages"; then
+              echo "::error::Include $key in the PR title or a commit message."
+              invalid=1
+            fi
+          fi
           exit "$invalid"
+      - name: Check whitespace in changed lines
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --check "$BASE_SHA...$HEAD_SHA" -- . ':(exclude)*.md'
