@@ -160,8 +160,6 @@ Lorsqu'une branche a été merge, on la supprime.
 
 ### Conventional Commits
 
-Doc Gitmoji -> https://gitmoji.dev/
-
 Format :
 git commit -m "feat(hunts): add hunt feature (LOOTOPIA-42)"
 

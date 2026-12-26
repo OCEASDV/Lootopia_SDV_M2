@@ -21,7 +21,7 @@ Utilisez le format Conventional Commits `type(scope): description`. Le périmèt
 ```text
 feat(hunts): list available hunts
 fix(api): reject invalid coordinates
-docs: explain how to run Expo
+doc: explain how to run Expo
 ```
 
 ## Code et dépendances
