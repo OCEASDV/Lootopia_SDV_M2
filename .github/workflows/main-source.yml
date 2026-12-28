@@ -1,0 +1,23 @@
+name: Main pull request source
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  main-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require develop from this repository
+        env:
+          HEAD_REPOSITORY_ID: ${{ github.event.pull_request.head.repo.id }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        shell: bash
+        run: |
+          if [[ "$HEAD_REPOSITORY_ID" != "$GITHUB_REPOSITORY_ID" || "$HEAD_BRANCH" != "develop" ]]; then
+            echo "::error::Only develop from this repository can merge into main. Target develop with your changes first."
+            exit 1
+          fi
