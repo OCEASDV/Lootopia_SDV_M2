@@ -1,7 +1,4 @@
 import { registerRootComponent } from 'expo';
-
-function App() {
-  return null;
-}
+import App from './App';
 
 registerRootComponent(App);
