@@ -6,7 +6,7 @@ export default function App() {
   return (
     <View style={styles.container}>
         <View style={styles.wrapContainer}>
-        <Text>Hello World</Text>
+        <Text>Hello World !</Text>
         <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
           <View style={{ width: 50, height: 50, backgroundColor: colors.shadowGrey }} />
           <Text>Ceci est la couleur Shadow Grey</Text>
