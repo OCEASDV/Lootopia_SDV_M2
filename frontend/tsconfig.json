@@ -5,6 +5,7 @@
   },
   "include": [
     "index.ts",
-    "src"
+    "src",
+    "fonts.d.ts"
   ]
 }

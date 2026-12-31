@@ -1,13 +1,18 @@
 import { useFonts } from 'expo-font';
+import Bungee from '../../assets/fonts/bungee/Bungee-Regular.ttf';
+import PlusJakartaSansRegular from '../../assets/fonts/plusJakartaSans/PlusJakartaSans-Regular.ttf';
+import PlusJakartaSansMedium from '../../assets/fonts/plusJakartaSans/PlusJakartaSans-Medium.ttf';
+import PlusJakartaSansSemiBold from '../../assets/fonts/plusJakartaSans/PlusJakartaSans-SemiBold.ttf';
+import PlusJakartaSansBold from '../../assets/fonts/plusJakartaSans/PlusJakartaSans-Bold.ttf';
 
 // Load custom fonts
 export function useAppFonts() {
   const [fontsLoaded] = useFonts({
-    Bungee: require('../../assets/fonts/bungee/Bungee-Regular.ttf'),
-    PlusJakartaSansRegular: require('../../assets/fonts/plusJakartaSans/PlusJakartaSans-Regular.ttf'),
-    PlusJakartaSansMedium: require('../../assets/fonts/plusJakartaSans/PlusJakartaSans-Medium.ttf'),
-    PlusJakartaSansSemiBold: require('../../assets/fonts/plusJakartaSans/PlusJakartaSans-SemiBold.ttf'),
-    PlusJakartaSansBold: require('../../assets/fonts/plusJakartaSans/PlusJakartaSans-Bold.ttf'),
+    Bungee: Bungee,
+    PlusJakartaSansRegular: PlusJakartaSansRegular,
+    PlusJakartaSansMedium: PlusJakartaSansMedium,
+    PlusJakartaSansSemiBold: PlusJakartaSansSemiBold,
+    PlusJakartaSansBold: PlusJakartaSansBold,
   });
 
   return fontsLoaded;
